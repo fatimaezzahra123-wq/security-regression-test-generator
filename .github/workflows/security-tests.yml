@@ -1,0 +1,61 @@
+name: 🔒 Security Regression Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-build:
+    name: 🔍 Security Analysis & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: ☕ Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 🔑 Grant permissions
+        run: chmod +x gradlew
+
+      - name: 🔍 Scan for hardcoded secrets
+        run: |
+          echo "🔍 Scanning for hardcoded secrets..."
+          if grep -r "password\s*=\s*['\"][^'\"]*['\"]" app/src/main/java/ --include="*.java"; then
+            echo "❌ SECURITY: Hardcoded password detected!"
+            exit 1
+          fi
+          echo "✅ No hardcoded secrets found"
+
+      - name: 🔒 Check cleartext traffic
+        run: |
+          echo "🔒 Checking network security..."
+          if grep -r "http://" app/src/main/java/ --include="*.java"; then
+            echo "❌ SECURITY: Cleartext HTTP detected!"
+            exit 1
+          fi
+          echo "✅ No cleartext traffic found"
+
+      - name: 🧪 Run Security Unit Tests
+        run: ./gradlew test
+
+      - name: 🔨 Build APK
+        run: ./gradlew assembleDebug
+
+      - name: 📊 Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-test-generator-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: ✅ Security Gate Passed
+        run: |
+          echo "================================================"
+          echo "✅ SECURITY GATE PASSED — Build autorisé"
+          echo "================================================"
