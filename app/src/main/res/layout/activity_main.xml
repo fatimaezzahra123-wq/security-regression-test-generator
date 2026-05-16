@@ -79,6 +79,24 @@
             android:textStyle="bold"
             android:textColor="#4FC3F7"/>
     </LinearLayout>
+    <LinearLayout
+        android:id="@+id/btnScore"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#0D1B2A"
+        android:layout_marginTop="16dp"
+        android:clickable="true"
+        android:focusable="true">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📊  SECURITY SCORE"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFD600"/>
+    </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"

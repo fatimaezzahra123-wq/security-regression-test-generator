@@ -28,5 +28,16 @@ public class MainActivity extends AppCompatActivity {
         btnCiStatus.setOnClickListener(v ->
                 startActivity(new Intent(this, CiStatusActivity.class))
         );
+
+        LinearLayout btnScore = findViewById(R.id.btnScore);
+        btnScore.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ScoreActivity.class);
+            intent.putExtra("score", 65);
+            intent.putExtra("critical", 1);
+            intent.putExtra("high", 2);
+            intent.putExtra("medium", 1);
+            intent.putExtra("low", 0);
+            startActivity(intent);
+        });
     }
 }

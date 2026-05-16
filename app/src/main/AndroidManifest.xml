@@ -22,6 +22,7 @@
         <activity android:name=".FindingInputActivity" android:exported="false"/>
         <activity android:name=".TestResultActivity" android:exported="false"/>
         <activity android:name=".CiStatusActivity" android:exported="false"/>
+        <activity android:name=".ScoreActivity" android:exported="false"/>
 
     </application>
 
